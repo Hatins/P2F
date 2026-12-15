@@ -1,0 +1,10 @@
+# LLaVA-OneVision-7B, RGB-depth, K = N_i (Tab. 2).  K = 144: depth_144.yaml
+_base_: thermal.yaml
+name: llava_onevision_7b_depth
+
+data:
+  sensor: depth
+  roi_markers: true
+  test:
+    annotations: data/SensorVQA/depth/test/annotations.jsonl
+    images: data/SensorVQA/depth/test

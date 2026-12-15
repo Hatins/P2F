@@ -1,0 +1,14 @@
+# Qwen3-VL-8B, RGB-thermal, K = N_i (Tab. 3).  K = 48: pruning.budget=48 pruning.budget_policy=fixed
+# Weights: weights/qwen3_vl_8b/thermal_<N|K48>.safetensors
+_base_: ../base.yaml
+name: qwen3_vl_8b_thermal
+
+model:
+  family: qwen3_vl
+  name: Qwen/Qwen3-VL-8B-Instruct
+  revision: 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b
+  image_size: 512
+  max_pixels: 262144
+
+pruning:
+  language_weight: 0.5

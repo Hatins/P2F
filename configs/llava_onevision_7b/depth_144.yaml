@@ -1,0 +1,7 @@
+# LLaVA-OneVision-7B, RGB-depth, K = 144 (Tab. 2).
+_base_: depth.yaml
+name: llava_onevision_7b_depth_144
+
+pruning:
+  budget: 144
+  budget_policy: fixed

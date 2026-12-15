@@ -1,0 +1,16 @@
+# LLaVA-OneVision-7B, RGB-thermal, K = N_i (Tab. 2).  K = 144: thermal_144.yaml
+_base_: ../base.yaml
+name: llava_onevision_7b_thermal
+
+model:
+  family: llava_onevision
+  name: llava-hf/llava-onevision-qwen2-7b-ov-hf
+  revision: 0d50680527681998e456c7b78950205bedd8a068
+  image_size: 384            # one padded SigLIP view per sensor (no AnyRes crops)
+  max_pixels: null
+
+pruning:
+  budget: 729                # 27 x 27 SigLIP patches per view
+
+eval:
+  batch_size: 1

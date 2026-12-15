@@ -1,0 +1,11 @@
+# Qwen2.5-VL-3B, RGB-depth, K = N_i (Tab. 2).  Other budgets (Tab. 5):
+#   pruning.budget=48 pruning.budget_policy=fixed
+_base_: ../base.yaml
+name: qwen2_5_vl_3b_depth
+
+data:
+  sensor: depth
+  roi_markers: true
+  test:
+    annotations: data/SensorVQA/depth/test/annotations.jsonl
+    images: data/SensorVQA/depth/test

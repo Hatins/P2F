@@ -1,0 +1,7 @@
+# LLaVA-OneVision-7B, RGB-thermal, K = 144 (Tab. 2).
+_base_: thermal.yaml
+name: llava_onevision_7b_thermal_144
+
+pruning:
+  budget: 144
+  budget_policy: fixed

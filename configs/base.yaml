@@ -1,0 +1,38 @@
+# Shared defaults (Qwen2.5-VL-3B, RGB-thermal).  Every value below is the one used
+# for the paper; backbone/sensor configs override only what differs.
+name: p2f
+seed: 42
+
+data:
+  sensor: thermal            # thermal | depth
+  roi_markers: false         # outline coordinate boxes mentioned in the question (depth)
+  test:
+    annotations: data/SensorVQA/thermal/test/annotations.jsonl
+    images: data/SensorVQA/thermal/test
+
+model:
+  family: qwen2_5_vl         # qwen2_5_vl | qwen3_vl | llava_onevision
+  name: Qwen/Qwen2.5-VL-3B-Instruct
+  revision: 66285546d2b821cf421d4f5eb2576359d3770cd3
+  cache_dir: null
+  image_size: 448            # padded square view per sensor
+  max_pixels: 200704
+  interaction:               # cross-modal interaction in the last two ViT blocks
+    heads: 8
+  lora:
+    rank: 32
+    alpha: 64
+    target_modules: [q_proj, v_proj]
+
+pruning:
+  budget: 256                # K.  With budget_policy=single_modality_valid, K = N_i
+  budget_policy: single_modality_valid   # (this value is then only an upper bound)
+  width: 128
+  quality_weight: 0.25       # lambda in Eq. (4)
+  language_weight: 1.0       # weight of the fine residual r^f
+  coverage_weight: 1.0       # lambda_c in Eq. (6)
+  temperature: 1.0
+
+eval:
+  batch_size: 8
+  max_new_tokens: 8
