@@ -4,7 +4,9 @@
 
 <p align="center">
   <b>Multi-sensor Fusion as a Token Pruning Problem for Vision-Language Models</b><br>
-  <a href="#data-and-checkpoints">Data & Checkpoints</a>
+  Haitian Zhang, Junzhe Zhou, Luxi Li, Mohan Liu, Lin Wang<br>
+  EmPACT Lab, Nanyang Technological University<br>
+  <a href="https://arxiv.org/abs/2612.25768">Paper</a> · <a href="https://empactlab.github.io/P2F/">Project Page</a> · <a href="#data-and-checkpoints">Data & Checkpoints</a>
 </p>
 
 <p align="center">
@@ -79,8 +81,10 @@ Weights: research use only, subject to the base models' licenses.
 ## Citation
 
 ```bibtex
-@misc{p2f2026,
-  title = {Prune to Fuse: Multi-sensor Fusion as a Token Pruning Problem for Vision-Language Models},
-  year  = {2026}
+@article{zhang2026p2f,
+  title   = {Prune to Fuse: Multi-sensor Fusion as a Token Pruning Problem for Vision-Language Models},
+  author  = {Zhang, Haitian and Zhou, Junzhe and Li, Luxi and Liu, Mohan and Wang, Lin},
+  journal = {arXiv preprint arXiv:2612.25768},
+  year    = {2026}
 }
 ```
